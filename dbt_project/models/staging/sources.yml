@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    database: AD_AGENCY_ANALYTICS
+    schema: RAW
+    tables:
+      - name: google_ads_export
+        description: Raw Google Ads export. Cost reported in micros, ISO date format.
+      - name: meta_ads_export
+        description: Raw Meta Ads export. Cost direct in INR, MM/DD/YYYY date stored as text.
+      - name: linkedin_ads_export
+        description: Raw LinkedIn Ads export. Cost direct in INR, DD-MM-YYYY date stored as text.

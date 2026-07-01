@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_ad_campaigns
+    description: Cleaned, validated daily ad performance data
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: client
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['ecommerce_co', 'fintech_co', 'b2b_saas_co']
+      - name: channel
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['google', 'meta', 'linkedin']
+      - name: spend
+        tests: [not_null]
+
+  - name: fct_campaign_daily
+    description: Gold-layer table — every metric from the Day 1 metrics catalog, ready for the semantic layer and Tableau
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: roas
+        tests: [not_null]
+      - name: ctr_pct
+        tests: [not_null]
+      - name: client
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['ecommerce_co', 'fintech_co', 'b2b_saas_co']
+      - name: anomaly_zero_conversions
+        tests: [not_null]

@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_google_ads
+    description: Bronze layer — Google Ads export, cleaned. Only fixes Google-specific quirks (micros cost).
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: client
+        tests: [not_null]
+      - name: channel
+        tests:
+          - accepted_values:
+              values: ['google']
+
+  - name: stg_meta_ads
+    description: Bronze layer — Meta Ads export, cleaned. Only fixes Meta-specific quirks (date format, missing ID).
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: client
+        tests: [not_null]
+      - name: channel
+        tests:
+          - accepted_values:
+              values: ['meta']
+
+  - name: stg_linkedin_ads
+    description: Bronze layer — LinkedIn Ads export, cleaned. Only fixes LinkedIn-specific quirks (date format).
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: client
+        tests: [not_null]
+      - name: channel
+        tests:
+          - accepted_values:
+              values: ['linkedin']

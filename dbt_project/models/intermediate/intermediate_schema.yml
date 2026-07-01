@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_ad_campaigns_unified
+    description: Silver layer — the 3 Bronze models unioned into one standardized schema, ready for Gold-layer metrics.
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: client
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['ecommerce_co', 'fintech_co', 'b2b_saas_co']
+      - name: channel
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['google', 'meta', 'linkedin']
+      - name: spend
+        tests: [not_null]
